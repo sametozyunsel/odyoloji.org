@@ -22,10 +22,12 @@ Bu paket, mevcut ana sayfanın HTML/CSS içeriğini ve temasını korur. Ziyaret
 - Kullanıcı adı: `sametozyunsel`
 - Parola: orijinal arşivdeki mevcut yönetici parolasıdır; bu paket parolayı değiştirmez.
 
-Parola ve bcrypt özeti iki sürümde de aynı kalmıştır. Ortam değişkenleriyle `ADMIN_USER` veya `ADMIN_HASH` tanımlayarak bunları değiştirebilirsiniz; `ADMIN_HASH`, bcrypt biçiminde olmalıdır. Oturum imza anahtarı `SESSION_SECRET` ile verilebilir. Değişken verilmezse gizli anahtar `data/.session-secret` içinde otomatik oluşturulur.
+Parola ve bcrypt özeti iki sürümde de aynı kalmıştır. Ortam değişkenleriyle `ADMIN_USER` veya `ADMIN_HASH` tanımlayarak bunları değiştirebilirsiniz; `ADMIN_HASH`, bcrypt biçiminde olmalıdır. Oturum imza anahtarı `SESSION_SECRET` ile verilebilir. Değişken verilmezse gizli anahtar seçilen veri klasöründe otomatik oluşturulur.
 
 ## İstatistikler ve veri
 
-Giriş/çıkış, günlük tekil ziyaretçi, toplam ziyaret, yaklaşık çevrimiçi sayısı, cihaz ve yönlendiren alan adı `/wordaf` panelinde gösterilir. IP adresi açık biçimde saklanmaz; günlük salt ile özetlenir. Kayıtlar `data/YYYY-MM-DD.log` dosyalarına, panel oturumları `data/sessions/` altına yazılır. `data/` klasörünün yazılabilir ve yedeklenebilir olduğundan emin olun.
+Giriş/çıkış, günlük tekil ziyaretçi, toplam ziyaret, yaklaşık çevrimiçi sayısı, cihaz ve yönlendiren alan adı `/wordaf` panelinde gösterilir. IP adresi açık biçimde saklanmaz; günlük salt ile özetlenir. Kayıtlar `data/YYYY-MM-DD.log` dosyalarına, panel oturumları `data/sessions/` altına yazılır. Kalıcı ve yazılabilir bir klasörünüz varsa `DATA_DIR` ortam değişkeniyle belirtin.
+
+Bazı sunucular uygulama klasörünü (`/var/task` gibi) salt okunur yapar veya arşivden boş `data/` klasörünü çıkarır. Bu sürüm, uygulama veri klasörü oluşturulamazsa `/tmp/odyoloji-org-data` dizinine otomatik geçer ve çalışmaya devam eder. `/tmp` geçici olabilir; bu ortamda istatistikler ve oturumlar sunucu yeniden başladığında silinebilir. Kalıcı veri için hosting panelinde yazılabilir bir klasör belirleyip `DATA_DIR` olarak ayarlayın.
 
 Mevcut PHP sürümündeki `data/*.log` ve `data/.salt` dosyaları aynı biçimdedir; istenirse Node sürümündeki `data/` klasörüne taşınabilir. İstatistik dosyalarını silmek geçmiş verileri kalıcı olarak kaldırır.

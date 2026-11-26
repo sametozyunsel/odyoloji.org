@@ -6,18 +6,31 @@ const FileStore = require('session-file-store')(session);
 const bcrypt = require('bcryptjs');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const crypto = require('node:crypto');
 
 const app = express();
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, 'public');
-const DATA = path.join(ROOT, 'data');
+let DATA = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
 const TZ = 'Europe/Istanbul';
 const ADMIN_USER = process.env.ADMIN_USER || 'sametozyunsel';
 // Existing PHP panel's bcrypt digest, shared to keep login credentials compatible.
 const ADMIN_HASH = process.env.ADMIN_HASH || '$2a$10$63wWcxZ54TjgN3wJAPvsYehtDGiqL1g3F.1EkKldc7MCAyyPSQZDG';
 
-fs.mkdirSync(DATA, { recursive: true, mode: 0o750 });
+try {
+  fs.mkdirSync(DATA, { recursive: true, mode: 0o750 });
+} catch (err) {
+  const requested = DATA;
+  DATA = path.join(os.tmpdir(), 'odyoloji-org-data');
+  try {
+    fs.mkdirSync(DATA, { recursive: true, mode: 0o750 });
+    console.warn(`Veri dizini yazılamıyor (${requested}); geçici dizin kullanılacak: ${DATA}`);
+  } catch (fallbackError) {
+    console.error(`Veri dizini oluşturulamadı: ${err.message}; geçici dizin de oluşturulamadı: ${fallbackError.message}`);
+    throw fallbackError;
+  }
+}
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
