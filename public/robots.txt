@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /data/
+Disallow: /track.php
+
+Disallow: /wordaf
+Disallow: /admin.php
